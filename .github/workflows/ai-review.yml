@@ -1,0 +1,47 @@
+name: AI code review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# The default GITHUB_TOKEN gets only what the reviewer needs.
+permissions:
+  contents: read
+  pull-requests: write
+
+# A new push cancels a review still running for the same PR. Nothing is lost:
+# the memory only advances when a run finishes, so the next run covers both pushes.
+concurrency:
+  group: ai-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Check out the BASE commit, not the PR: the reviewer's own code and config
+      # come from the trusted branch, so a PR can't change them to leak the API key.
+      # The PR's diff is fetched through the GitHub API, so no git history is needed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Review the diff
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::ANTHROPIC_API_KEY is not available (not set, or a PR from a fork). Skipping review."
+            exit 0
+          fi
+          python -m reviewer github

@@ -1,0 +1,29 @@
+# ai-pr-reviewer configuration. Every key is optional; defaults are shown.
+
+# --- Model
+provider: anthropic          # anthropic | heuristic (offline regex demo) | your own
+model: claude-opus-5-6
+effort: high                 # low | medium | high | xhigh | max (depth vs. cost)
+max_output_tokens: 16000
+use_fallbacks: true          # if Claude declines a request, retry on a fallback model
+
+# --- What gets reviewed
+include: ["**"]
+# exclude:                   # defaults skip lock files, minified, vendored, images, notebooks
+#   - "**/*.lock"
+#   - "docs/**"
+max_files: 50
+max_lines_per_file: 1500     # files with more changed lines are listed as "not reviewed"
+max_chunk_chars: 60000       # diff characters per LLM call
+max_chunks: 8                # at most this many LLM calls per push
+
+# --- What gets posted
+min_severity: low            # low | medium | high
+max_inline_comments: 25
+reply_when_fixed: true       # reply "looks addressed" on the original comment
+review_event: COMMENT        # or REQUEST_CHANGES (only used when a high-severity issue is new)
+
+# Team conventions or focus areas, added to every prompt.
+extra_instructions: ""
+# extra_instructions: |
+#   We use SQLAlchemy; flag raw SQL strings. Public functions need type hints.
