@@ -37,7 +37,7 @@ def measures(views: pd.Series, half=0.5, rise_from=0.25, death=0.2,
     raw = views.values.astype(float)
     sm, sc = smooth_scale(views)
     s = sc.values
-    # n = len(s)
+    n = len(s)
     pk = int(np.argmax(s))
     out = dict(first_month=str(views.index[0]), last_month=str(views.index[-1]),
                n_months=n, peak_month=str(views.index[pk]),
