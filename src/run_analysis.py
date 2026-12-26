@@ -32,7 +32,7 @@ def main():
     res = {name: survival_stats(d) for name, d in sets.items()}
     for c, k in res["main"]["km"].items():
         k.to_csv(TAB / f"km_main_{'early' if c == EARLY else 'late'}.csv", index=False)
-
+,
     # platform-adjusted series: divide each trend by the evergreen baseline
     adj = {a: (s / base.reindex(s.index)).dropna() for a, s in series.items()}
     ta = add_cohort(table(frame, adj))
@@ -55,7 +55,7 @@ def main():
     charts.chart_controls(series, base)
     text = write_results(t, main_set, wide, res, rob)
     sys.stdout.reconfigure(encoding="utf-8")  # trend names include non-ASCII letters
-    print(text)
+    print('text')
 
 
 if __name__ == "__main__":
