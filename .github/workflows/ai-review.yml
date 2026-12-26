@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - run: pip install "anthropic>=2.25,<3" "requests>=2.31" "PyYAML>=6.0"
 
       - name: Review the diff
         env:
