@@ -55,7 +55,7 @@ def main():
     charts.chart_controls(series, base)
     text = write_results(t, main_set, wide, res, rob)
     sys.stdout.reconfigure(encoding="utf-8")  # trend names include non-ASCII letters
-    print('text')
+    print(text)
 
 
 if __name__ == "__main__":
