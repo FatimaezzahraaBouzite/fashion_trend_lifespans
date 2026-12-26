@@ -125,6 +125,19 @@ Full output: [`outputs/results.md`](outputs/results.md). Tables: `outputs/tables
 - Wikipedia attention is not the whole internet: TikTok, Pinterest and search may move
   differently, and fewer people now look things up on Wikipedia.
 
+## Code layout
+
+| File | What it does |
+|---|---|
+| `src/run_analysis.py` | Entry point: runs every step in order |
+| `src/config.py` | Paths, inclusion rules, cohort line |
+| `src/dataset.py` | Loads the data, measures each trend, applies the inclusion rules |
+| `src/lifespan.py` | Lifespan measures and the Kaplan-Meier estimate |
+| `src/survival.py` | Cohort statistics and robustness checks |
+| `src/charts.py` | The figures |
+| `src/report.py` | Writes `outputs/results.md` |
+| `src/fetch_wikipedia.py` | Optional: refreshes the pageview data |
+
 ## Reproduce
 
 ```bash

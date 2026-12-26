@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -44,14 +45,14 @@ def main():
     p.add_argument("--out", default=str(ROOT / "data" / "wikipedia_pageviews_monthly.csv"))
     a = p.parse_args()
     ua = f"fashion-trend-lifespans/1.0 ({a.contact})"
-    frame = list(csv.DictReader(open(ROOT / "data" / "trend_frame.csv")))
+    frame = list(csv.DictReader(open(ROOT / "data" / "trend_frame.csv", encoding="utf-8")))
     rows = []
     for f in frame:
         got = fetch(f["article"], a.start, a.end, ua)
         print(f"{f['article']}: {len(got)} months")
         rows += got
         time.sleep(0.5)
-    with open(a.out, "w", newline="") as fh:
+    with open(a.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["article", "timestamp", "views"])
         w.writerows(rows)
